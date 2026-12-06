@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看山阅历</title>
+<meta name="description" content="看山阅历：把日历过成阅历，把阅历变成别人的答案。知乎黑客松 S3 赛道二作品。">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --bg:#fff8f1; --paper:#fffcf8; --ink:#4a3426; --soft:#7d6656; --apricot:#e8834a; --peach:#ffe4d1; --zhihu:#1772f6; --line:#f0e0d2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1d1712; --paper:#241d17; --ink:#f6e6d9; --soft:#d9c3b4; --peach:#4a3529; --line:#3a2f27; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif; line-height:1.75; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 16px; }
+  header { padding:20px 0 8px; display:flex; align-items:center; gap:12px; }
+  header img { width:44px; height:44px; border-radius:12px; }
+  header b { font-size:20px; } header span { color:var(--soft); font-size:14px; }
+  .hero img { width:100%; border-radius:22px; box-shadow:0 10px 30px rgba(120,70,30,.15); display:block; }
+  h1 { font-size:clamp(26px,5vw,40px); margin:28px 0 6px; line-height:1.3; }
+  h2 { font-size:clamp(22px,4vw,28px); margin:48px 0 12px; }
+  .lead { font-size:18px; color:var(--soft); margin:0 0 18px; }
+  .pill { display:inline-block; padding:4px 12px; border-radius:99px; background:var(--zhihu); color:#fff; font-size:13px; margin-right:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:18px 18px 14px; }
+  .card h3 { margin:0 0 6px; font-size:18px; } .card p { margin:0; color:var(--soft); font-size:15px; }
+  .card .n { display:inline-flex; width:28px; height:28px; border-radius:50%; background:var(--apricot); color:#fff; align-items:center; justify-content:center; font-weight:700; margin-right:8px; font-size:14px; }
+  figure { margin:18px 0; } figure img { width:100%; border-radius:16px; border:1px solid var(--line); display:block; }
+  figcaption { color:var(--soft); font-size:14px; margin-top:8px; }
+  blockquote { margin:16px 0; padding:14px 18px; background:var(--paper); border-left:4px solid var(--apricot); border-radius:0 14px 14px 0; color:var(--soft); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:99px; text-decoration:none; font-weight:600; }
+  .btn.primary { background:linear-gradient(90deg,#f29a5c,var(--apricot)); color:#fff; }
+  .btn.ghost { border:1.5px solid var(--apricot); color:var(--apricot); }
+  video { width:100%; max-width:420px; border-radius:18px; display:block; margin:12px auto; background:#000; }
+  table { width:100%; border-collapse:collapse; font-size:15px; } td, th { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  footer { margin:56px 0 32px; color:var(--soft); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="assets/icon.png" alt="看山阅历图标"><div><b>看山阅历</b><br><span>知乎黑客松 S3 · 赛道二「社区 × 数字伙伴」</span></div></header>
+  <div class="hero"><img src="assets/cover.jpg" alt="看山阅历封面：刘看山捧着发光的阅历之书"></div>
+
+  <h1>把日历过成阅历，把阅历变成别人的答案</h1>
+  <p class="lead">一个有长期记忆的 Android 成长伙伴。刘看山记得你的人生；遇到难题时，它自己判断要不要去知乎找“走过这条路的人”；你行动之后，它追问结果、请你给参考的经验打分，再帮你把经历写成回答，送到正在等答案的问题下面。</p>
+  <span class="pill">知乎搜索 API</span><span class="pill">知乎问题推荐 API</span><span class="pill" style="background:var(--apricot)">刘看山 IP</span>
+
+  <div class="btns">
+    <a class="btn primary" href="docs/看山阅历-产品说明计划书.pdf">阅读产品说明计划书（PDF）</a>
+    <a class="btn ghost" href="#try">怎么体验</a>
+  </div>
+
+  <h2>我为什么要做看山阅历</h2>
+  <blockquote>我女朋友吵架总爱翻旧账，但我比较健忘，她提的那些事，我感觉我做过又没做过。AI 会忘，于是有了 RAG：给知识加上索引，需要的时候再找回来。那人的健忘，谁来帮我解决？或许我可以自己来。<b>日历积少成多，就成了阅历。</b></blockquote>
+  <p>参加知乎黑客松时，我的队友、印尼来华留学生郑历科告诉我：在中国遇到学习和生活上的难题，他最信的是知乎——那里回答问题的，都是和他一样的普通人。于是我想：<b>个人的阅历是“记住”，知乎是“分享”</b>，为什么不把两者接起来？</p>
+
+  <h2>一个会复利的闭环</h2>
+  <figure><img src="assets/loop.jpg" alt="使用内容、生产内容、评价内容的闭环"><figcaption>问看山 → 就这么办 → 复盘提醒 → 打星评价 → 分享到知乎；你分享的经历，成了下一个人找到的答案。</figcaption></figure>
+
+  <h2>它能做什么</h2>
+  <div class="grid">
+    <div class="card"><h3><span class="n">1</span>温暖灵动的刘看山</h3><p>六个动作随状态切换；按住看山头像说话，文字边说边出现，松手约 1 秒就听懂。</p></div>
+    <div class="card"><h3><span class="n">2</span>一句话安排日程</h3><p>Harness 语义解析单双周、闹钟与修改删除；在看山对话里说一句也能直接设好。</p></div>
+    <div class="card"><h3><span class="n">3</span>记录这一刻</h3><p>文字、语音、照片记下经历，本地 RAG 检索，回答时告诉你用到了哪几条阅历。</p></div>
+    <div class="card"><h3><span class="n">4</span>每日经验复盘</h3><p>按你定的时间提醒，围绕今天的日程和记录提问；复盘后可看知乎过来人怎么说，或一键分享。</p></div>
+    <div class="card"><h3><span class="n">5</span>问看山</h3><p>看山自主判断是否去知乎；证据卡标注答主、适用前提、和你比的异同，并预测你的下一个问题。</p></div>
+    <div class="card"><h3><span class="n">6</span>行动与评价</h3><p>点「就这么办」成为行动，3 天后看山来问结果；给参考的知乎经验打 1–5 星：有效、一般、无效。</p></div>
+    <div class="card"><h3><span class="n">7</span>分享我的故事</h3><p>把阅历写成去身份化的知乎回答草稿，用问题推荐 API 找到正在等它的问题，一键复制并打开去发布。</p></div>
+  </div>
+
+  <h2>实机截图</h2>
+  <figure><img src="assets/shot-01.jpg" alt="首页与自动检索"><figcaption>顶部导航与看山首页；看山先理解你，再自己决定去知乎，只发送去身份化关键词。</figcaption></figure>
+  <figure><img src="assets/shot-02.jpg" alt="知乎证据卡与建议"><figcaption>「过来人怎么说 · 来自知乎」证据卡、不同的声音、看山的建议与「你可能还想问」。</figcaption></figure>
+  <figure><img src="assets/shot-03.jpg" alt="行动闭环"><figcaption>就这么办后看山欢呼；简单消息不去知乎；对话里直接设日程。</figcaption></figure>
+  <figure><img src="assets/shot-04.jpg" alt="分享我的故事"><figcaption>分享我的故事：草稿、推荐问题与一键发布；按住看山说话，边说边出字。</figcaption></figure>
+
+  <h2 id="video">视频介绍</h2>
+  <p id="video-slot" style="color:var(--soft)">视频介绍正在制作中，完成后会放在这里。</p>
+
+  <h2 id="try">怎么体验</h2>
+  <p>评审版安装包（Android 10 及以上）已内置演示用的接口配置，安装后无需注册、登录或填写密钥。为避免内置的限额密钥被公开滥用，<b>安装包不放在本页面</b>，下载链接见项目提交表单。</p>
+  <ol>
+    <li>打开应用，点「放入示例阅历（体验用）」，放入 6 条示例记录。</li>
+    <li>点推荐问题，或按住看山说出你的困惑；看山会自己判断要不要去知乎，并给出证据卡与建议。</li>
+    <li>点「就这么办」，再「记录结果」并给参考的知乎经验打星。</li>
+    <li>点「分享我的故事」，看看看山为你写的回答和推荐的知乎问题。</li>
+  </ol>
+
+  <h2>团队</h2>
+  <table>
+    <tr><th>成员</th><th>学校与专业</th><th>分工</th></tr>
+    <tr><td>熊阔豪</td><td>南方科技大学 · 计算机科学与技术</td><td>想点子、写代码、产品设计</td></tr>
+    <tr><td>郑历科</td><td>南方科技大学 · 会计学（印度尼西亚来华留学生）</td><td>体验评价，从留学生视角提出需求</td></tr>
+  </table>
+
+  <footer>刘看山形象来自知乎官方开放的 IP 素材，多个动作与图标由通义 qwen-image 以官方素材为参考生成。知乎内容为答主个人经验，看山的建议仅供参考。<br>当你使用看山阅历的时候，你不是在落笔写下今天的日记，而是在记住你的人生。</footer>
+</div>
+</body>
+</html>
